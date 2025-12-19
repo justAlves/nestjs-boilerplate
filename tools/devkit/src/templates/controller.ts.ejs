@@ -1,0 +1,67 @@
+<%
+const pluralPascal = `${names.pascal}s`;
+const pluralKebab = names.pluralKebab || `${names.kebab}s`;
+-%>
+import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
+import {
+  ApiBadRequestResponse,
+  ApiCreatedResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
+import { <%= pluralPascal %>Service } from './<%= pluralKebab %>.service';
+import { Create<%= names.pascal %>Dto } from './dto/create-<%= names.kebab %>.dto';
+import { Update<%= names.pascal %>Dto } from './dto/update-<%= names.kebab %>.dto';
+import { <%= names.pascal %>Entity } from '@/shared/swagger/entities/<%= names.kebab %>.entity';
+import { ErrorResponseEntity } from '@/shared/swagger/entities/error.entity';
+
+@ApiTags('<%= pluralPascal %>')
+@Controller('<%= pluralKebab %>')
+export class <%= pluralPascal %>Controller {
+  constructor(private readonly <%= names.camel %>Service: <%= pluralPascal %>Service) {}
+
+  @Post()
+  @ApiOperation({ summary: 'Create <%= names.pascal %>' })
+  @ApiCreatedResponse({ description: '<%= names.pascal %> created successfully', type: <%= names.pascal %>Entity })
+  @ApiBadRequestResponse({ description: 'Invalid payload', type: ErrorResponseEntity })
+  async create(@Body() data: Create<%= names.pascal %>Dto) {
+    return await this.<%= names.camel %>Service.create(data);
+  }
+
+  @Get()
+  @ApiOperation({ summary: 'List <%= pluralPascal %>' })
+  @ApiOkResponse({ description: '<%= pluralPascal %> retrieved successfully', type: [<%= names.pascal %>Entity] })
+  async findAll() {
+    return await this.<%= names.camel %>Service.findAll();
+  }
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Get <%= names.pascal %> by id' })
+  @ApiOkResponse({ description: '<%= names.pascal %> retrieved successfully', type: <%= names.pascal %>Entity })
+  @ApiNotFoundResponse({ description: '<%= names.pascal %> not found', type: ErrorResponseEntity })
+  async findById(@Param('id') id: string) {
+    return await this.<%= names.camel %>Service.findById(id);
+  }
+
+  @Patch(':id')
+  @ApiOperation({ summary: 'Update <%= names.pascal %> by id' })
+  @ApiOkResponse({ description: '<%= names.pascal %> updated successfully', type: <%= names.pascal %>Entity })
+  @ApiBadRequestResponse({ description: 'Invalid payload', type: ErrorResponseEntity })
+  @ApiNotFoundResponse({ description: '<%= names.pascal %> not found', type: ErrorResponseEntity })
+  async update(
+    @Param('id') id: string,
+    @Body() data: Update<%= names.pascal %>Dto,
+  ) {
+    return await this.<%= names.camel %>Service.update(id, data);
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Delete <%= names.pascal %> by id' })
+  @ApiOkResponse({ description: '<%= names.pascal %> deleted successfully' })
+  @ApiNotFoundResponse({ description: '<%= names.pascal %> not found', type: ErrorResponseEntity })
+  async delete(@Param('id') id: string) {
+    return await this.<%= names.camel %>Service.delete(id);
+  }
+}

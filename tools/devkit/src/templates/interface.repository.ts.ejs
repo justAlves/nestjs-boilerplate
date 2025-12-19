@@ -1,0 +1,11 @@
+import { Create<%= names.pascal %>Dto } from '@/modules/<%= names.pluralKebab %>/dto/create-<%= names.kebab %>.dto';
+import { Update<%= names.pascal %>Dto } from '@/modules/<%= names.pluralKebab %>/dto/update-<%= names.kebab %>.dto';
+import { <%= names.pascal %> } from '@/shared/types/<%= names.kebab %>.type';
+
+export interface <%= names.pascal %>InterfaceRepository {
+  create(data: Create<%= names.pascal %>Dto): Promise<<%= names.pascal %>>;
+  findAll(): Promise<<%= names.pascal %>[]>;
+  findById(id: string): Promise<<%= names.pascal %> | null>;
+  update(id: string, data: Update<%= names.pascal %>Dto): Promise<<%= names.pascal %>>;
+  delete(id: string): Promise<void>;
+}

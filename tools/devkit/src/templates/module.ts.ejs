@@ -1,0 +1,15 @@
+<%
+const pluralPascal = `${names.pascal}s`;
+const pluralKebab = names.pluralKebab || `${names.kebab}s`;
+-%>
+import { Module } from '@nestjs/common';
+import { <%= pluralPascal %>Service } from './<%= pluralKebab %>.service';
+import { <%= pluralPascal %>Controller } from './<%= pluralKebab %>.controller';
+import { <%= names.pascal %>Repository } from '@/shared/repository/<%= names.kebab %>.repository';
+import { PrismaService } from '@/config/orm';
+
+@Module({
+  controllers: [<%= pluralPascal %>Controller],
+  providers: [<%= pluralPascal %>Service, <%= names.pascal %>Repository, PrismaService],
+})
+export class <%= pluralPascal %>Module {}

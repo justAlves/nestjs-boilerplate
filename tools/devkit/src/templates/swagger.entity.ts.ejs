@@ -1,0 +1,35 @@
+<%
+const tsTypeMap = {
+  String: 'string',
+  Int: 'number',
+  Float: 'number',
+  Boolean: 'boolean',
+  DateTime: 'Date',
+  Decimal: 'number',
+};
+const exampleMap = {
+  String: 'example',
+  Int: '1',
+  Float: '1.5',
+  Boolean: 'true',
+  DateTime: '2025-01-01T00:00:00.000Z',
+  Decimal: '10.5',
+};
+-%>
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+export class <%= names.pascal %>Entity {
+  @ApiProperty({ example: 'e7f2f1b7-9a7d-4f8f-9f2f-6a1b4c3d2e1f' })
+  id: string;
+
+<% fields.forEach((f) => { -%>
+  @<%= f.optional ? 'ApiPropertyOptional' : 'ApiProperty' %>({ example: <%- JSON.stringify(exampleMap[f.prismaType] || 'example') %> })
+  <%= f.name %><%= f.optional ? '?' : '' %>: <%= tsTypeMap[f.prismaType] || 'string' %>;
+
+<% }) -%>
+  @ApiProperty({ example: '2025-01-01T00:00:00.000Z' })
+  createdAt: Date;
+
+  @ApiProperty({ example: '2025-01-02T00:00:00.000Z' })
+  updatedAt: Date;
+}

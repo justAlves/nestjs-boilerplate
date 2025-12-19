@@ -1,0 +1,36 @@
+<%
+const pluralPascal = `${names.pascal}s`;
+-%>
+import { Inject, Injectable } from '@nestjs/common';
+import { <%= names.pascal %>InterfaceRepository } from '@/shared/repository/interfaces/<%= names.kebab %>.interface.repository';
+import { <%= names.pascal %>Repository } from '@/shared/repository/<%= names.kebab %>.repository';
+import { Create<%= names.pascal %>Dto } from './dto/create-<%= names.kebab %>.dto';
+import { Update<%= names.pascal %>Dto } from './dto/update-<%= names.kebab %>.dto';
+
+@Injectable()
+export class <%= pluralPascal %>Service {
+  constructor(
+    @Inject(<%= names.pascal %>Repository)
+    private readonly <%= names.camel %>Repository: <%= names.pascal %>InterfaceRepository,
+  ) {}
+
+  async create(data: Create<%= names.pascal %>Dto) {
+    return await this.<%= names.camel %>Repository.create(data);
+  }
+
+  async findAll() {
+    return await this.<%= names.camel %>Repository.findAll();
+  }
+
+  async findById(id: string) {
+    return await this.<%= names.camel %>Repository.findById(id);
+  }
+
+  async update(id: string, data: Update<%= names.pascal %>Dto) {
+    return await this.<%= names.camel %>Repository.update(id, data);
+  }
+
+  async delete(id: string) {
+    return await this.<%= names.camel %>Repository.delete(id);
+  }
+}

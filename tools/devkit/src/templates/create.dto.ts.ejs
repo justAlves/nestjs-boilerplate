@@ -1,0 +1,59 @@
+<%
+const tsTypeMap = {
+  String: 'string',
+  Int: 'number',
+  Float: 'number',
+  Boolean: 'boolean',
+  DateTime: 'Date',
+  Decimal: 'number',
+};
+const validatorMap = {
+  String: 'IsString',
+  Int: 'IsInt',
+  Float: 'IsNumber',
+  Boolean: 'IsBoolean',
+  DateTime: 'IsDateString',
+  Decimal: 'IsNumber',
+};
+const exampleMap = {
+  String: 'example',
+  Int: '1',
+  Float: '1.5',
+  Boolean: 'true',
+  DateTime: '2025-01-01T00:00:00.000Z',
+  Decimal: '10.5',
+};
+const needsNumberType = (t) => ['Int', 'Float', 'Decimal'].includes(t);
+const needsDateType = (t) => t === 'DateTime';
+-%>
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsBoolean,
+  IsDateString,
+  IsInt,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
+import { Type } from 'class-transformer';
+
+export class Create<%= names.pascal %>Dto {
+<% fields.forEach((f) => { -%>
+  @<%= f.optional ? 'ApiPropertyOptional' : 'ApiProperty' %>({ example: <%- JSON.stringify(exampleMap[f.prismaType] || 'example') %> })
+  @<%= validatorMap[f.prismaType] || 'IsString' %>()
+<% if (!f.optional) { -%>
+  @IsNotEmpty()
+<% } else { -%>
+  @IsOptional()
+<% } -%>
+<% if (needsNumberType(f.prismaType)) { -%>
+  @Type(() => Number)
+<% } -%>
+<% if (needsDateType(f.prismaType)) { -%>
+  @Type(() => Date)
+<% } -%>
+  <%= f.name %><%= f.optional ? '?' : '' %>: <%= tsTypeMap[f.prismaType] || 'string' %>;
+
+<% }) -%>
+}

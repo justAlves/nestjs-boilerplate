@@ -1,0 +1,17 @@
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  cpf       String   @unique
+  isActive  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  code      String   @unique
+  codeExpiresAt DateTime
+
+  roles         UserRole[]
+  permissions   UserPermission[]
+  refreshTokens RefreshToken[]
+}

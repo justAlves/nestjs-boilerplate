@@ -1,0 +1,40 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { <%= names.pascal %>InterfaceRepository } from './interfaces/<%= names.kebab %>.interface.repository';
+import { PrismaService } from '@/config/orm';
+import { Create<%= names.pascal %>Dto } from '@/modules/<%= names.pluralKebab %>/dto/create-<%= names.kebab %>.dto';
+import { Update<%= names.pascal %>Dto } from '@/modules/<%= names.pluralKebab %>/dto/update-<%= names.kebab %>.dto';
+import { <%= names.pascal %> } from '@/shared/types/<%= names.kebab %>.type';
+
+@Injectable()
+export class <%= names.pascal %>Repository implements <%= names.pascal %>InterfaceRepository {
+  constructor(@Inject(PrismaService) private prisma: PrismaService) {}
+
+  async create(data: Create<%= names.pascal %>Dto): Promise<<%= names.pascal %>> {
+    const created = await this.prisma.<%= names.camel %>.create({ data });
+    return created;
+  }
+
+  async findAll(): Promise<<%= names.pascal %>[]> {
+    return await this.prisma.<%= names.camel %>.findMany();
+  }
+
+  async findById(id: string): Promise<<%= names.pascal %> | null> {
+    return await this.prisma.<%= names.camel %>.findUnique({
+      where: { id },
+    });
+  }
+
+  async update(
+    id: string,
+    data: Update<%= names.pascal %>Dto,
+  ): Promise<<%= names.pascal %>> {
+    return await this.prisma.<%= names.camel %>.update({
+      where: { id },
+      data,
+    });
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.prisma.<%= names.camel %>.delete({ where: { id } });
+  }
+}

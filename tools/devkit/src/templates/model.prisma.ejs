@@ -1,0 +1,8 @@
+model <%= names.pascal %> {
+  id        String   @id @default(cuid())
+<% fields.forEach(f => { -%>
+  <%= f.name.padEnd(10, ' ') %> <%= f.prismaType %><%= f.optional ? "?" : "" %>
+<% }) -%>
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

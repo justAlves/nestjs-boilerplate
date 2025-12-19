@@ -1,0 +1,18 @@
+<%
+const tsTypeMap = {
+  String: 'string',
+  Int: 'number',
+  Float: 'number',
+  Boolean: 'boolean',
+  DateTime: 'Date',
+  Decimal: 'number',
+};
+-%>
+export interface <%= names.pascal %> {
+  id: string;
+<% fields.forEach((f) => { -%>
+  <%= f.name %><%= f.optional ? '?' : '' %>: <%= tsTypeMap[f.prismaType] || 'string' %>;
+<% }) -%>
+  createdAt: Date;
+  updatedAt: Date;
+}
